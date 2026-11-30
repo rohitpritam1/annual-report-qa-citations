@@ -1,0 +1,9 @@
+pdfplumber
+python-docx
+numpy
+pandas
+openpyxl
+streamlit
+ollama
+anthropic
+truststore
