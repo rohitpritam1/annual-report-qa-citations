@@ -1,0 +1,41 @@
+python311\Lib\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.6.0)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+[1/29] H01 number/easy: MISS 5s
+[2/29] H02 number/medium: MISS 4s
+[3/29] H03 number/easy: MISS 5s
+[4/29] H04 number/medium: MISS 6s
+[5/29] H05 number/easy: MISS 6s
+[6/29] H06 number/medium: MISS 6s
+[7/29] H07 text/easy: MISS 6s
+[8/29] H08 number/easy: MISS 7s
+[9/29] H09 number/easy: MISS 9s
+[10/29] H10 number/medium: MISS 6s
+[11/29] H11 number/easy: MISS 6s
+[12/29] H12 number/medium: MISS 6s
+[13/29] H13 number/hard: MISS 7s
+[14/29] H14 number/easy: MISS 10s
+[15/29] H15 number/easy: MISS 6s
+[16/29] H16 number/medium: MISS 8s
+[17/29] H17 number/medium: MISS 6s
+[18/29] H18 number/medium: MISS 7s
+[19/29] H19 number/easy: MISS 8s
+[20/29] H20 number/medium: MISS 11s
+[21/29] H21 number/easy: MISS 8s
+[22/29] H22 number/hard: MISS 8s
+[23/29] H23 number/hard: MISS 7s
+[24/29] H24 number/hard: MISS 7s
+[25/29] H25 unanswerable/medium: PASS 7s
+[26/29] H26 unanswerable/medium: PASS 5s
+[27/29] H27 unanswerable/medium: PASS 6s
+[28/29] H28 unanswerable/easy: PASS 5s
+[29/29] H29 unanswerable/hard: MISS 9s
+
+Summary
+  system: nodocs   model: claude-sonnet-5-5 (claude-cli)
+  passed: 4/29
+  answer correct: 1/24
+  citation supported: 0/24
+  correct refusals: 4/5
+  evidence in retrieved passages: 0/24
+  model cost this run (API list price): $0.166
+  written to: results\runs\heldout_questions_nodocs

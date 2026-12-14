@@ -1,0 +1,39 @@
+[1/30] Q01 number/easy: PASS (baseline wrong) 5s
+[2/30] Q02 number/medium: PASS (baseline wrong) 4s
+[3/30] Q03 number/easy: PASS (baseline wrong) 5s
+[4/30] Q04 number/medium: PASS (baseline wrong) 7s
+[5/30] Q05 text/medium: PASS (baseline wrong) 5s
+[6/30] Q06 number/hard: PASS (baseline wrong) 6s
+[7/30] Q07 number/medium: PASS (baseline wrong) 4s
+[8/30] Q08 number/easy: PASS (baseline wrong) 4s
+[9/30] Q09 number/easy: PASS (baseline wrong) 3s
+[10/30] Q10 number/medium: PASS (baseline wrong) 4s
+[11/30] Q11 number/medium: PASS (baseline wrong) 6s
+[12/30] Q12 number/hard: PASS (baseline wrong) 6s
+[13/30] Q13 number/medium: PASS (baseline wrong) 6s
+[14/30] Q14 number/hard: PASS (baseline wrong) 4s
+[15/30] Q15 text/medium: PASS (baseline wrong) 5s
+[16/30] Q16 number/easy: PASS (baseline wrong) 5s
+[17/30] Q17 number/medium: PASS (baseline wrong) 5s
+[18/30] Q18 number/easy: PASS (baseline wrong) 5s
+[19/30] Q19 number/medium: PASS (baseline wrong) 8s
+[20/30] Q20 number/hard: PASS (baseline wrong) 5s
+[21/30] Q21 text/easy: PASS (baseline ok) 5s
+[22/30] Q22 number/hard: PASS (baseline wrong) 7s
+[23/30] Q23 number/hard: PASS (baseline wrong) 4s
+[24/30] Q24 number/hard: PASS (baseline wrong) 7s
+[25/30] Q25 number/hard: PASS (baseline wrong) 9s
+[26/30] Q26 unanswerable/medium: PASS (baseline wrong) 4s
+[27/30] Q27 unanswerable/medium: PASS (baseline ok) 5s
+[28/30] Q28 unanswerable/easy: PASS (baseline ok) 4s
+[29/30] Q29 unanswerable/hard: PASS (baseline ok) 4s
+[30/30] Q30 unanswerable/hard: PASS (baseline ok) 4s
+
+Summary
+  model: claude-sonnet-5-5 (anthropic)
+  passed: 30/30
+  answer correct: 25/25
+  citation supported: 25/25
+  correct refusals: 5/5
+  without documents correct: 5/30
+  written to: results

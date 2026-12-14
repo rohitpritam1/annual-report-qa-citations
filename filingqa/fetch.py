@@ -6,6 +6,7 @@ eval/questions.jsonl always refer to the same text.
 """
 from __future__ import annotations
 
+import hashlib
 import time
 import urllib.request
 from pathlib import Path
@@ -37,16 +38,25 @@ FILINGS = [
     ),
 ]
 
+# SHA-256 of the exact files the test questions were written against. A file that does not match is
+# rejected: companies sometimes re-issue a document under the same URL.
+SHA256 = {
+    "MSFT_FY2026_10K.docx": "55b3613c22faaa1c99377003cf1d56a0d8a65c1e25f649d82b2fd03c3bd1996a",
+    "AAPL_FY2026_10K.pdf": "f9a3e5b32cb7cbf2c44dc2faadc0edc9946ff0189499a2a543e6eaec2158bf5e",
+    "NKE_FY2026_10K.pdf": "6e0e3096ccf9d8f8514c8067dc2e2b26605b5364612918ba3373b70e2b59c93b",
+}
+
 USER_AGENT = "Mozilla/5.0 (compatible; filing-qa-demo/0.1)"
 
 
-def fetch_all(force: bool = False) -> list[Path]:
-    try:  # use the Windows certificate store when available (corporate / antivirus TLS inspection)
-        import truststore
+def sha256_of(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
-        truststore.inject_into_ssl()
-    except Exception:
-        pass
+
+def fetch_all(force: bool = False) -> list[Path]:
+    from .llm import trust_system_certificates
+
+    trust_system_certificates()
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     paths = []
@@ -54,13 +64,20 @@ def fetch_all(force: bool = False) -> list[Path]:
         out = RAW_DIR / filename
         paths.append(out)
         if out.exists() and out.stat().st_size > 100_000 and not force:
-            print(f"[fetch] {name}: already downloaded ({out.stat().st_size / 1e6:.1f} MB)")
+            if sha256_of(out.read_bytes()) != SHA256[filename]:
+                raise RuntimeError(f"{filename} does not match the expected SHA-256. Delete it and run setup again.")
+            print(f"[fetch] {name}: already downloaded and checksum ok ({out.stat().st_size / 1e6:.1f} MB)")
             continue
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=180) as resp:
             data = resp.read()
         if len(data) < 100_000:
             raise RuntimeError(f"{name}: download looks too small ({len(data)} bytes) from {url}")
+        if sha256_of(data) != SHA256[filename]:
+            raise RuntimeError(
+                f"{name}: the downloaded file does not match the expected SHA-256 ({sha256_of(data)}). "
+                "The company may have re-issued the document. The test questions refer to the original file."
+            )
         out.write_bytes(data)
         print(f"[fetch] {name}: saved {len(data) / 1e6:.1f} MB from {url}")
         time.sleep(1)

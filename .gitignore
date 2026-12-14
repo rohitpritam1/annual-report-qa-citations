@@ -1,12 +1,10 @@
 # downloaded reports and the index built from them (python run.py setup recreates both)
 data/
 
-# run logs and backups of earlier runs
-results/*.log
-results/scorecard_*.json
-results/scorecard_*.md
+# cached model replies (a re-run is free while this folder exists)
+.cache/
 
-# local notes and tooling
+# local notes
 PORTFOLIO_ENTRY.md
 tools_recall.py
 .playwright-mcp/

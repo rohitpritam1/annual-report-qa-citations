@@ -1,0 +1,42 @@
+python311\Lib\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.6.0)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+[1/30] Q01 number/easy: PASS 7s
+[2/30] Q02 number/medium: PASS 5s
+[3/30] Q03 number/easy: PASS 7s
+[4/30] Q04 number/medium: PASS 12s
+[5/30] Q05 text/medium: PASS 8s
+[6/30] Q06 number/hard: PASS 7s
+[7/30] Q07 number/medium: PASS 7s
+[8/30] Q08 number/easy: PASS 5s
+[9/30] Q09 number/easy: MISS 6s
+[10/30] Q10 number/medium: PASS 7s
+[11/30] Q11 number/medium: PASS 6s
+[12/30] Q12 number/hard: PASS 7s
+[13/30] Q13 number/medium: PASS 5s
+[14/30] Q14 number/hard: MISS 6s
+[15/30] Q15 text/medium: MISS 4s
+[16/30] Q16 number/easy: PASS 4s
+[17/30] Q17 number/medium: PASS 5s
+[18/30] Q18 number/easy: PASS 7s
+[19/30] Q19 number/medium: PASS 5s
+[20/30] Q20 number/hard: PASS 5s
+[21/30] Q21 text/easy: PASS 6s
+[22/30] Q22 number/hard: PASS 10s
+[23/30] Q23 number/hard: MISS 6s
+[24/30] Q24 number/hard: PASS 6s
+[25/30] Q25 number/hard: MISS 6s
+[26/30] Q26 unanswerable/medium: PASS 7s
+[27/30] Q27 unanswerable/medium: PASS 6s
+[28/30] Q28 unanswerable/easy: PASS 5s
+[29/30] Q29 unanswerable/hard: PASS 5s
+[30/30] Q30 unanswerable/hard: PASS 6s
+
+Summary
+  system: plain   model: claude-sonnet-5-5 (claude-cli)
+  passed: 25/30
+  answer correct: 21/25
+  citation supported: 20/25
+  correct refusals: 5/5
+  evidence in retrieved passages: 20/25
+  model cost this run (API list price): $0.7546
+  written to: results\runs\questions_plain

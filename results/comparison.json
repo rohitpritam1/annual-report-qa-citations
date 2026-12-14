@@ -1,0 +1,358 @@
+{
+  "heldout": {
+    "tuned": {
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "summary": {
+        "questions": 29,
+        "passed": 23,
+        "answerable_questions": 24,
+        "answer_correct": 22,
+        "citation_supported": 18,
+        "unanswerable_questions": 5,
+        "correct_refusals": 5,
+        "declined_answerable": 2,
+        "evidence_retrieved": 19,
+        "quote_verified": 22,
+        "by_difficulty": {
+          "easy": {
+            "questions": 12,
+            "passed": 11
+          },
+          "hard": {
+            "questions": 5,
+            "passed": 4
+          },
+          "medium": {
+            "questions": 12,
+            "passed": 8
+          }
+        },
+        "by_company": {
+          "AAPL": {
+            "questions": 10,
+            "passed": 9
+          },
+          "MSFT": {
+            "questions": 11,
+            "passed": 9
+          },
+          "NKE": {
+            "questions": 10,
+            "passed": 6
+          },
+          "none": {
+            "questions": 1,
+            "passed": 1
+          }
+        }
+      },
+      "llm_usage": {
+        "calls": 29,
+        "cache_hits": 0,
+        "cost_usd": 0.7503,
+        "cost_usd_incl_cached": 0.7503,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    "plain": {
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "summary": {
+        "questions": 29,
+        "passed": 14,
+        "answerable_questions": 24,
+        "answer_correct": 16,
+        "citation_supported": 9,
+        "unanswerable_questions": 5,
+        "correct_refusals": 5,
+        "declined_answerable": 8,
+        "evidence_retrieved": 10,
+        "quote_verified": 16,
+        "by_difficulty": {
+          "easy": {
+            "questions": 12,
+            "passed": 6
+          },
+          "hard": {
+            "questions": 5,
+            "passed": 2
+          },
+          "medium": {
+            "questions": 12,
+            "passed": 6
+          }
+        },
+        "by_company": {
+          "AAPL": {
+            "questions": 10,
+            "passed": 4
+          },
+          "MSFT": {
+            "questions": 11,
+            "passed": 5
+          },
+          "NKE": {
+            "questions": 10,
+            "passed": 4
+          },
+          "none": {
+            "questions": 1,
+            "passed": 1
+          }
+        }
+      },
+      "llm_usage": {
+        "calls": 29,
+        "cache_hits": 0,
+        "cost_usd": 0.7395,
+        "cost_usd_incl_cached": 0.7395,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    "nodocs": {
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "summary": {
+        "questions": 29,
+        "passed": 4,
+        "answerable_questions": 24,
+        "answer_correct": 1,
+        "citation_supported": 0,
+        "unanswerable_questions": 5,
+        "correct_refusals": 4,
+        "declined_answerable": 23,
+        "evidence_retrieved": 0,
+        "quote_verified": 0,
+        "by_difficulty": {
+          "easy": {
+            "questions": 12,
+            "passed": 1
+          },
+          "hard": {
+            "questions": 5,
+            "passed": 0
+          },
+          "medium": {
+            "questions": 12,
+            "passed": 3
+          }
+        },
+        "by_company": {
+          "AAPL": {
+            "questions": 10,
+            "passed": 1
+          },
+          "MSFT": {
+            "questions": 11,
+            "passed": 1
+          },
+          "NKE": {
+            "questions": 10,
+            "passed": 1
+          },
+          "none": {
+            "questions": 1,
+            "passed": 1
+          }
+        }
+      },
+      "llm_usage": {
+        "calls": 29,
+        "cache_hits": 0,
+        "cost_usd": 0.166,
+        "cost_usd_incl_cached": 0.166,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    "only_tuned_passed": [
+      "H01",
+      "H03",
+      "H04",
+      "H06",
+      "H08",
+      "H13",
+      "H14",
+      "H21",
+      "H24"
+    ],
+    "only_plain_passed": []
+  },
+  "dev": {
+    "tuned": {
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "summary": {
+        "questions": 30,
+        "passed": 30,
+        "answerable_questions": 25,
+        "answer_correct": 25,
+        "citation_supported": 25,
+        "unanswerable_questions": 5,
+        "correct_refusals": 5,
+        "declined_answerable": 0,
+        "evidence_retrieved": 25,
+        "quote_verified": 0,
+        "by_difficulty": {
+          "easy": {
+            "questions": 8,
+            "passed": 8
+          },
+          "hard": {
+            "questions": 10,
+            "passed": 10
+          },
+          "medium": {
+            "questions": 12,
+            "passed": 12
+          }
+        },
+        "by_company": {
+          "AAPL": {
+            "questions": 12,
+            "passed": 12
+          },
+          "MSFT": {
+            "questions": 11,
+            "passed": 11
+          },
+          "NKE": {
+            "questions": 9,
+            "passed": 9
+          },
+          "none": {
+            "questions": 1,
+            "passed": 1
+          }
+        }
+      },
+      "llm_usage": {}
+    },
+    "plain": {
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "summary": {
+        "questions": 30,
+        "passed": 25,
+        "answerable_questions": 25,
+        "answer_correct": 21,
+        "citation_supported": 20,
+        "unanswerable_questions": 5,
+        "correct_refusals": 5,
+        "declined_answerable": 4,
+        "evidence_retrieved": 20,
+        "quote_verified": 21,
+        "by_difficulty": {
+          "easy": {
+            "questions": 8,
+            "passed": 7
+          },
+          "hard": {
+            "questions": 10,
+            "passed": 7
+          },
+          "medium": {
+            "questions": 12,
+            "passed": 11
+          }
+        },
+        "by_company": {
+          "AAPL": {
+            "questions": 12,
+            "passed": 10
+          },
+          "MSFT": {
+            "questions": 11,
+            "passed": 6
+          },
+          "NKE": {
+            "questions": 9,
+            "passed": 9
+          },
+          "none": {
+            "questions": 1,
+            "passed": 1
+          }
+        }
+      },
+      "llm_usage": {
+        "calls": 30,
+        "cache_hits": 0,
+        "cost_usd": 0.7546,
+        "cost_usd_incl_cached": 0.7546,
+        "models": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    "nodocs": {
+      "model_ids": [
+        "claude-sonnet-5-5"
+      ],
+      "summary": {
+        "questions": 30,
+        "passed": 4,
+        "answerable_questions": 25,
+        "answer_correct": 1,
+        "citation_supported": 0,
+        "unanswerable_questions": 5,
+        "correct_refusals": 4,
+        "declined_answerable": 24,
+        "evidence_retrieved": 0,
+        "quote_verified": 0,
+        "by_difficulty": {
+          "easy": {
+            "questions": 8,
+            "passed": 1
+          },
+          "hard": {
+            "questions": 10,
+            "passed": 2
+          },
+          "medium": {
+            "questions": 12,
+            "passed": 1
+          }
+        },
+        "by_company": {
+          "AAPL": {
+            "questions": 12,
+            "passed": 2
+          },
+          "MSFT": {
+            "questions": 11,
+            "passed": 0
+          },
+          "NKE": {
+            "questions": 9,
+            "passed": 1
+          },
+          "none": {
+            "questions": 1,
+            "passed": 1
+          }
+        }
+      },
+      "llm_usage": {}
+    },
+    "only_tuned_passed": [
+      "Q09",
+      "Q14",
+      "Q15",
+      "Q23",
+      "Q25"
+    ],
+    "only_plain_passed": []
+  }
+}

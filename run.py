@@ -1,7 +1,9 @@
 """Single entry point.
 
   python run.py setup        download the reports if missing, parse them, build the index
-  python run.py eval [...]   run the test questions (flags: --questions --limit --no-baseline --out)
+  python run.py eval [...]   run one system on one question file (flags: --questions --system tuned|plain|nodocs
+                             --limit --no-baseline --out)
+  python run.py compare      run all three systems on both question files and write results/comparison.md
   python run.py app          open the Streamlit screen
   python run.py all          setup, then eval
 """
@@ -75,6 +77,19 @@ def evaluate(args: list[str]) -> int:
     return 0
 
 
+def compare() -> int:
+    from filingqa import parse
+
+    if not parse.CHUNKS_PATH.exists():
+        setup()
+    if not check_model():
+        return 1
+    from filingqa.compare import main as compare_main
+
+    compare_main()
+    return 0
+
+
 def app() -> int:
     from filingqa import parse
 
@@ -92,6 +107,8 @@ def main() -> int:
         setup()
     elif cmd == "eval":
         return evaluate(rest)
+    elif cmd == "compare":
+        return compare()
     elif cmd == "app":
         return app() or 0
     elif cmd == "all":

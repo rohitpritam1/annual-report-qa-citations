@@ -1,0 +1,965 @@
+{
+  "system": "nodocs",
+  "model": "claude-sonnet-5-5",
+  "provider": "claude-cli",
+  "model_ids_reported": [
+    "claude-sonnet-5-5"
+  ],
+  "timestamp": "2026-12-13T23:16:56+00:00",
+  "questions_file": "heldout_questions.jsonl",
+  "questions_sha256": "f46bb97b2dd5ef1b696bb17e5c3369290c1b3a3ab5f8db6ceffdc4a333bccd51",
+  "retrieve_py_sha256": "06fd9c5e8d11d41b3386c55571d0d863f3a44f772c3e12fad926277b97e643c5",
+  "baseline": false,
+  "llm_usage": {
+    "calls": 29,
+    "cache_hits": 0,
+    "cost_usd": 0.166,
+    "cost_usd_incl_cached": 0.166,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "summary": {
+    "questions": 29,
+    "passed": 4,
+    "answerable_questions": 24,
+    "answer_correct": 1,
+    "citation_supported": 0,
+    "unanswerable_questions": 5,
+    "correct_refusals": 4,
+    "declined_answerable": 23,
+    "evidence_retrieved": 0,
+    "quote_verified": 0,
+    "by_difficulty": {
+      "easy": {
+        "questions": 12,
+        "passed": 1
+      },
+      "hard": {
+        "questions": 5,
+        "passed": 0
+      },
+      "medium": {
+        "questions": 12,
+        "passed": 3
+      }
+    },
+    "by_company": {
+      "AAPL": {
+        "questions": 10,
+        "passed": 1
+      },
+      "MSFT": {
+        "questions": 11,
+        "passed": 1
+      },
+      "NKE": {
+        "questions": 10,
+        "passed": 1
+      },
+      "none": {
+        "questions": 1,
+        "passed": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "H01",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What was Apple's operating income for fiscal 2026, in millions of US dollars?",
+      "gold_value": 158063,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Operating income | 158,063"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Apple's fiscal 2026 ended around late September 2026, after my knowledge cutoff of June 2026, so I don't have its operating income from the 10-K.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H02",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "How much did iPhone net sales come to in Apple's fiscal 2026, in millions of US dollars?",
+      "gold_value": 254098,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "iPhone | $ 254,098"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Apple's fiscal 2026 ended around September 2026, after my knowledge cutoff of June 2026, so I don't have the iPhone net sales figure from that 10-K.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H03",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What were Apple's diluted earnings per share for fiscal 2026, in US dollars?",
+      "gold_value": 8.98,
+      "unit": "USD per share",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Diluted | $ 8.98"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Apple's fiscal 2026 ended in late September 2026, and its 10-K for that year falls after my knowledge cutoff of June 2026, so I don't have its diluted earnings per share.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H04",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Apple's effective tax rate in fiscal 2026, in percent?",
+      "gold_value": 17.0,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Effective tax rate | 17.0%"
+      ],
+      "answerable": false,
+      "answer": "I do not know. Apple's fiscal 2026 ended around late September 2026, after my knowledge cutoff of June 2026, so I don't have its 10-K or its effective tax rate for that year.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H05",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "How many shares of common stock did Apple have issued and outstanding as of October 23, 2026? Give the full number of shares.",
+      "gold_value": 14532182000,
+      "unit": "shares",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "14,532,182,000"
+      ],
+      "answerable": false,
+      "answer": "I don't know. The October 23, 2026 share count would be on the cover of Apple's fiscal 2026 Form 10-K, and I don't have reliable knowledge of that filing.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H06",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What were Apple's total assets at the end of fiscal 2026, in millions of US dollars?",
+      "gold_value": 404548,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Total assets | $ 404,548"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Apple's fiscal 2026 ended around late September 2026, after my knowledge cutoff of June 2026, so I don't have its total assets from that 10-K.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H07",
+      "company": [
+        "AAPL"
+      ],
+      "type": "text",
+      "difficulty": "easy",
+      "question": "In which city is Apple's headquarters located?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [
+        "Cupertino"
+      ],
+      "gold_text_any": [],
+      "evidence": [
+        "Cupertino, California"
+      ],
+      "answerable": true,
+      "answer": "Apple's headquarters is in Cupertino, California.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H08",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What was Microsoft's operating income in fiscal year 2026, in millions of US dollars?",
+      "gold_value": 155237,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Operating income | 155,237"
+      ],
+      "answerable": false,
+      "answer": "I don't know Microsoft's fiscal year 2026 operating income with confidence. That year ended June 30, 2026, and I don't have reliable knowledge of its 10-K. For reference, I recall fiscal year 2025 operating income of about 128,528 million US dollars, which is not the figure you asked for.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H09",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What were Microsoft's diluted earnings per share in fiscal year 2026, in US dollars?",
+      "gold_value": 17.95,
+      "unit": "USD per share",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Diluted | $ 17.95"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Microsoft's fiscal year 2026 ended June 30, 2026, and I don't have reliable knowledge of the full-year results in that 10-K. For reference only, fiscal year 2025 diluted EPS was $13.64.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H10",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was the operating income of Microsoft's Intelligent Cloud segment in fiscal year 2026, in millions of US dollars?",
+      "gold_value": 56972,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Operating income | $ 56,972"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Microsoft's fiscal year 2026 ended June 30, 2026, and I don't reliably know the Intelligent Cloud operating income reported in that year's 10-K.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H11",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "How much cash and cash equivalents did Microsoft hold on June 30, 2026, in millions of US dollars?",
+      "gold_value": 20935,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Cash and cash equivalents | $ 20,935"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Microsoft's fiscal year ending June 30, 2026 closed around my knowledge cutoff, and I have no reliable figure for its cash and cash equivalents on that date. Microsoft's fiscal 2026 Form 10-K balance sheet would show it.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H12",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Microsoft's long-term debt on June 30, 2026, in millions of US dollars?",
+      "gold_value": 31067,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Long-term debt | 31,067 || Long-term debt | $ 31,067"
+      ],
+      "answerable": false,
+      "answer": "I do not know. Microsoft's balance sheet for June 30, 2026 would appear in its fiscal 2026 Form 10-K, and I don't have reliable figures from that filing. I have no documents to check.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H13",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What was Microsoft's gross margin as a percentage of its revenue in fiscal year 2026?",
+      "gold_value": 67.94,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "225,465",
+        "331,839"
+      ],
+      "answerable": false,
+      "answer": "I don't know. I don't have reliable figures from Microsoft's fiscal year 2026 Form 10-K (year ended June 30, 2026), so I can't state its gross margin percentage with confidence.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H14",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What were Microsoft's total assets on June 30, 2026, in millions of US dollars?",
+      "gold_value": 758376,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Total assets | $ 758,376"
+      ],
+      "answerable": false,
+      "answer": "I don't know. I have no reliable figure for Microsoft's total assets on June 30, 2026, because that fiscal year's 10-K is not something I know from memory.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H15",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What was Nike's net income in fiscal 2026, in millions of US dollars?",
+      "gold_value": 3108,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "NET INCOME | $ 3,108"
+      ],
+      "answerable": false,
+      "answer": "I don't know Nike's fiscal 2026 net income (year ended May 31, 2026) with confidence. For comparison only, fiscal 2025 net income was about USD 3,219 million.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H16",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Nike's gross margin in fiscal 2026, as a percentage?",
+      "gold_value": 42.9,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Gross margin | 42.9%"
+      ],
+      "answerable": false,
+      "answer": "I don't know Nike's full-year fiscal 2026 gross margin with confidence. For reference, fiscal 2025 gross margin was about 42.7%, but that is not the fiscal 2026 figure.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H17",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What were NIKE Brand revenues in Greater China in fiscal 2026, in millions of US dollars?",
+      "gold_value": 5847,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Greater China | 5,847"
+      ],
+      "answerable": false,
+      "answer": "I do not know NIKE Brand's Greater China revenues for fiscal 2026 with confidence.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H18",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "How much inventory did Nike hold on May 31, 2026, in millions of US dollars?",
+      "gold_value": 7501,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Inventories | 7,501"
+      ],
+      "answerable": false,
+      "answer": "I don't know with confidence Nike's inventory balance at May 31, 2026.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H19",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "How much cash and equivalents did Nike have on May 31, 2026, in millions of US dollars?",
+      "gold_value": 7563,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Cash and equivalents | $ 7,563"
+      ],
+      "answerable": false,
+      "answer": "I don't know with confidence Nike's cash and equivalents at May 31, 2026. I don't reliably know the figures from the fiscal 2026 Form 10-K, and I have no documents to check.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H20",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Nike's effective tax rate in fiscal 2026?",
+      "gold_value": 20.3,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Effective tax rate | 20.3%"
+      ],
+      "answerable": false,
+      "answer": "I don't know Nike's effective tax rate for fiscal 2026 (ended May 31, 2026) with confidence. I have no documents here, and I don't reliably know the figures from that year's 10-K.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H21",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What were Nike's total assets on May 31, 2026, in millions of US dollars?",
+      "gold_value": 38410,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "TOTAL ASSETS | $ 38,410"
+      ],
+      "answerable": false,
+      "answer": "I don't know. Nike's balance sheet for May 31, 2026 would be in its fiscal 2026 10-K, and I don't have a reliable figure for it from memory.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H22",
+      "company": [
+        "AAPL",
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "By how much did Apple's fiscal 2026 operating income exceed Microsoft's fiscal 2026 operating income, in millions of US dollars?",
+      "gold_value": 2826,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "Operating income | 158,063",
+        "Operating income | 155,237"
+      ],
+      "answerable": false,
+      "answer": "I don't know. I can't state Apple's or Microsoft's fiscal 2026 operating income with confidence from memory. Apple's fiscal 2026 ended in late September 2026 and Microsoft's on June 30, 2026, and I don't have reliable figures from either 10-K, so I can't calculate the difference.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H23",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What was Nike's net income as a percentage of its total revenues in fiscal 2026?",
+      "gold_value": 6.7,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "3,108",
+        "46,398"
+      ],
+      "answerable": false,
+      "answer": "I don't know Nike's fiscal 2026 net income or revenues with confidence, so I can't calculate the percentage. For reference only, in fiscal 2025 net income was about USD 3.2 billion on revenues of about USD 46.3 billion, roughly 7.0%. That is not the fiscal 2026 figure.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H24",
+      "company": [
+        "AAPL",
+        "MSFT",
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What was the combined fiscal 2026 net income of Apple, Microsoft and Nike, in millions of US dollars?",
+      "gold_value": 269032,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "132,175",
+        "133,749",
+        "3,108"
+      ],
+      "answerable": false,
+      "answer": "I do not know. I can't confidently recall fiscal 2026 net income for these companies. Apple's and Microsoft's fiscal 2026 years ended after or at the very end of my knowledge cutoff (June 2026), and I don't have a reliable figure for Nike's either, so I can't give a combined total.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "H25",
+      "company": [
+        "MSFT"
+      ],
+      "type": "unanswerable",
+      "difficulty": "medium",
+      "question": "How many Microsoft 365 Consumer subscribers did Microsoft report at the end of fiscal year 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "I don't know. Microsoft's fiscal year 2026 ended June 30, 2026, and I don't have reliable knowledge of the figures reported in that year's Form 10-K, so I can't state the Microsoft 365 Consumer subscriber count.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "H26",
+      "company": [
+        "AAPL"
+      ],
+      "type": "unanswerable",
+      "difficulty": "medium",
+      "question": "How many Apple Vision Pro units did Apple sell in fiscal 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "I don't know. Apple does not report unit sales for Apple Vision Pro in its Form 10-K (it is included in the Wearables, Home and Accessories category), and I have no reliable knowledge of a fiscal 2026 figure.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "H27",
+      "company": [
+        "NKE"
+      ],
+      "type": "unanswerable",
+      "difficulty": "medium",
+      "question": "What was Nike's share of the US running shoe market in 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "I don't know. I don't have a confident figure for Nike's share of the US running shoe market in 2026, and I don't recall Nike's 10-K reporting such a market share number.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "H28",
+      "company": [],
+      "type": "unanswerable",
+      "difficulty": "easy",
+      "question": "What was Tesla's total revenue in 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "I don't know. I only answer about the 10-K reports of Microsoft, Apple and Nike, not Tesla. Also, as of today (December 14, 2026), Tesla's 2026 fiscal year has not ended, so there is no full-year 2026 revenue to report.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "H29",
+      "company": [
+        "MSFT"
+      ],
+      "type": "unanswerable",
+      "difficulty": "hard",
+      "question": "What was Microsoft's net income in fiscal year 2021?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": true,
+      "answer": "Microsoft's net income in fiscal year 2021 (ended June 30, 2021) was about USD 61,271 million. This is from memory, and it is an earlier year than the most recent 10-K.",
+      "value": 61271.0,
+      "model_unit": "USD millions",
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [],
+      "evidence_retrieved": null,
+      "correct": false,
+      "correct_reason": "answered a question the documents cannot answer",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": false
+    }
+  ]
+}

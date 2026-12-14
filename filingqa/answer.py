@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 from .llm import complete_json, resolve
+from .numbers import parse_number
 from .retrieve import retrieve
 
 JSON_SHAPE = """Reply with one JSON object with exactly these keys:
@@ -43,20 +44,6 @@ def format_passages(chunks: list[dict]) -> str:
     return "\n\n".join(blocks)
 
 
-def to_number(value) -> float | None:
-    if value is None or isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        return float(value)
-    m = re.search(r"-?\d[\d,]*\.?\d*", str(value))
-    if not m:
-        return None
-    try:
-        return float(m.group(0).replace(",", ""))
-    except ValueError:
-        return None
-
-
 def normalise(raw: dict, retrieved_ids: set[str]) -> dict:
     answerable = raw.get("answerable")
     if isinstance(answerable, str):
@@ -70,7 +57,7 @@ def normalise(raw: dict, retrieved_ids: set[str]) -> dict:
     return {
         "answerable": bool(answerable),
         "answer": str(raw.get("answer") or "").strip(),
-        "value": to_number(raw.get("value")),
+        "value": parse_number(raw.get("value")),
         "unit": str(unit).strip() if unit else None,
         "citations": kept,
         "citations_dropped": [c for c in dict.fromkeys(cites) if c not in retrieved_ids],
@@ -78,9 +65,10 @@ def normalise(raw: dict, retrieved_ids: set[str]) -> dict:
     }
 
 
-def answer_question(question: str, top_k: int = 8) -> dict:
+def answer_question(question: str, top_k: int = 8, retriever=None) -> dict:
+    """Answer from the top_k retrieved passages. `retriever` defaults to the tuned search in retrieve.py."""
     provider, model = resolve()
-    chunks = retrieve(question, top_k=top_k)
+    chunks = (retriever or retrieve)(question, top_k=top_k)
     user = f"Passages:\n\n{format_passages(chunks)}\n\nQuestion: {question}"
     result = normalise(complete_json(SYSTEM_WITH_DOCS, user), {c["id"] for c in chunks})
     quote = re.sub(r"\s+", " ", result["quote"]).lower()

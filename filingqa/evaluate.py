@@ -5,11 +5,14 @@ Scoring is plain code. There is no AI judge anywhere in this file.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+from .numbers import parse_number
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_QUESTIONS = ROOT / "eval" / "questions.jsonl"
@@ -29,6 +32,12 @@ def norm_text(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def contains_phrase(text: str, phrase: str) -> bool:
+    """Whole-token match on normalised text: '28' is not found inside '2028' or '28.5'."""
+    pat = r"(?<![\w.,])" + re.escape(norm_text(phrase)) + r"(?![\w]|[.,]\d)"
+    return re.search(pat, norm_text(text)) is not None
+
+
 def unit_scale(unit: str | None) -> float | None:
     """Scale named in a unit string ('USD billions' -> 1e9), or None if no scale is stated."""
     if not unit:
@@ -38,16 +47,6 @@ def unit_scale(unit: str | None) -> float | None:
         if re.search(rf"\b{word}s?\b", u):
             return factor
     return None
-
-
-def first_number(text: str) -> float | None:
-    m = re.search(r"-?\d[\d,]*\.?\d*", text or "")
-    if not m:
-        return None
-    try:
-        return float(m.group(0).replace(",", ""))
-    except ValueError:
-        return None
 
 
 def close(a: float, b: float, tol: float) -> bool:
@@ -63,7 +62,7 @@ def score_number(res: dict, q: dict) -> tuple[bool, str]:
         return False, "model said not answerable"
     value, from_text = res.get("value"), False
     if value is None:
-        value, from_text = first_number(res["answer"]), True
+        value, from_text = parse_number(res["answer"]), True
     if value is None:
         return False, "no number in the answer"
     if gold is None:
@@ -82,14 +81,19 @@ def score_number(res: dict, q: dict) -> tuple[bool, str]:
 def score_text(res: dict, q: dict) -> tuple[bool, str]:
     if not res["answerable"]:
         return False, "model said not answerable"
-    ans = norm_text(res["answer"])
-    missing = [g for g in q.get("gold_text_all") or [] if norm_text(g) not in ans]
+    ans = res["answer"]
+    missing = [g for g in q.get("gold_text_all") or [] if not contains_phrase(ans, g)]
     if missing:
         return False, "answer lacks: " + "; ".join(missing)
     any_of = q.get("gold_text_any") or []
-    if any_of and not any(norm_text(g) in ans for g in any_of):
+    if any_of and not any(contains_phrase(ans, g) for g in any_of):
         return False, "answer has none of: " + "; ".join(any_of)
     return True, ""
+
+
+def evidence_in(item: str, normalised_text: str) -> bool:
+    """An evidence item is a string, or several alternatives joined by ' || ' (any one is enough)."""
+    return any(norm_text(alt) in normalised_text for alt in item.split(" || "))
 
 
 def score_citation(res: dict, q: dict) -> tuple[bool, str]:
@@ -99,7 +103,7 @@ def score_citation(res: dict, q: dict) -> tuple[bool, str]:
         return False, "cited ids that were not retrieved: " + ", ".join(res["citations_dropped"])
     by_id = {c["id"]: c["text"] for c in res.get("retrieved", [])}
     combined = norm_text(" ".join(by_id.get(c, "") for c in res["citations"]))
-    missing = [e for e in q.get("evidence") or [] if norm_text(e) not in combined]
+    missing = [e for e in q.get("evidence") or [] if not evidence_in(e, combined)]
     if missing:
         return False, "cited passages lack evidence: " + "; ".join(missing)
     return True, ""
@@ -154,6 +158,9 @@ def summarise(records: list[dict], baseline: bool) -> dict:
         "citation_supported": sum(bool(r["citation_supported"]) for r in ans),
         "unanswerable_questions": len(unans),
         "correct_refusals": sum(r["correct"] for r in unans),
+        "declined_answerable": sum(not r["answerable"] for r in ans),
+        "evidence_retrieved": sum(bool(r.get("evidence_retrieved")) for r in ans),
+        "quote_verified": sum(bool(r.get("quote_verified")) for r in ans),
         "by_difficulty": breakdown(records, lambda r: [r["difficulty"]]),
         "by_company": breakdown(records, lambda r: r["company"] or ["none"]),
     }
@@ -183,7 +190,8 @@ def write_markdown(path: Path, meta: dict, s: dict, records: list[dict]) -> None
     L = [
         "# Scorecard",
         "",
-        f"- Model: {meta['model']} (provider: {meta['provider']})",
+        f"- System: {meta.get('system', 'tuned')}",
+        f"- Model: {meta['model']} (provider: {meta['provider']}; ids reported: {', '.join(meta.get('model_ids_reported') or ['n/a'])})",
         f"- Run at: {meta['timestamp']}",
         f"- Question file: {meta['questions_file']}",
         "",
@@ -193,6 +201,9 @@ def write_markdown(path: Path, meta: dict, s: dict, records: list[dict]) -> None
         f"- Answer correct (answerable questions): {s['answer_correct']}/{s['answerable_questions']}",
         f"- Citation supported (answerable questions): {s['citation_supported']}/{s['answerable_questions']}",
         f"- Correct refusals: {s['correct_refusals']}/{s['unanswerable_questions']}",
+        f"- Evidence inside the retrieved passages (answerable questions): {s['evidence_retrieved']}/{s['answerable_questions']}",
+        f"- Quote found verbatim in the cited passages (answerable questions): {s['quote_verified']}/{s['answerable_questions']}",
+        f"- Answerable questions the model declined: {s['declined_answerable']}/{s['answerable_questions']}",
     ]
     if has_base:
         L.append(f"- Same model without documents, correct: {s['baseline_correct']}/{s['questions']}")
@@ -238,14 +249,40 @@ def write_xlsx(path: Path, records: list[dict]) -> None:
     pd.DataFrame(rows).to_excel(path, index=False, engine="openpyxl")
 
 
-def run(questions_path: Path, limit: int | None = None, baseline: bool = True, out_dir: Path = DEFAULT_OUT) -> dict:
-    from .answer import answer_question, answer_without_documents
-    from .llm import resolve
+SYSTEMS = ("tuned", "plain", "nodocs")
 
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def evidence_retrieved(q: dict, chunks: list[dict]) -> bool | None:
+    """True when every evidence string of an answerable question is inside the retrieved passages."""
+    if q["type"] == "unanswerable":
+        return None
+    text = norm_text(" ".join(c["text"] for c in chunks))
+    return all(evidence_in(e, text) for e in q.get("evidence") or [])
+
+
+def run(questions_path: Path, limit: int | None = None, baseline: bool = True, out_dir: Path = DEFAULT_OUT,
+        system: str = "tuned") -> dict:
+    """Run every question through one system and write the scorecard.
+
+    system: "tuned"  the search in retrieve.py, then the model
+            "plain"  plain BM25 (baseline.py), then the same model and prompt
+            "nodocs" the model alone, answering from memory
+    """
+    from . import llm
+    from .answer import answer_question, answer_without_documents
+    from .baseline import retrieve_plain
+
+    if system not in SYSTEMS:
+        raise ValueError(f"system must be one of {SYSTEMS}")
+    llm.reset_usage()
     questions = load_questions(questions_path)
     if limit:
         questions = questions[:limit]
-    provider, model = resolve()
+    provider, model = llm.resolve()
     records: list[dict] = []
     for i, q in enumerate(questions, start=1):
         t0 = time.time()
@@ -253,11 +290,14 @@ def run(questions_path: Path, limit: int | None = None, baseline: bool = True, o
         q.setdefault("difficulty", "medium")
         error = ""
         try:
-            res = answer_question(q["question"])
+            if system == "nodocs":
+                res = answer_without_documents(q["question"])
+            else:
+                res = answer_question(q["question"], retriever=retrieve_plain if system == "plain" else None)
         except Exception as err:  # keep going: one failure is a miss, not a crash
             error = f"{type(err).__name__}: {err}"
             res = {"answerable": False, "answer": "", "value": None, "unit": None, "citations": [],
-                   "citations_dropped": [], "quote": "", "retrieved": []}
+                   "citations_dropped": [], "quote": "", "quote_verified": False, "retrieved": []}
         sc = score_question(res, q)
         rec = {
             "id": q["id"], "company": q["company"], "type": q["type"], "difficulty": q["difficulty"],
@@ -267,12 +307,14 @@ def run(questions_path: Path, limit: int | None = None, baseline: bool = True, o
             "answerable": res["answerable"], "answer": res["answer"], "value": res["value"],
             "model_unit": res.get("unit"), "citations": res["citations"],
             "citations_dropped": res.get("citations_dropped", []), "quote": res["quote"],
-            "retrieved_ids": [c["id"] for c in res["retrieved"]], **sc,
+            "quote_verified": res.get("quote_verified", False),
+            "retrieved_ids": [c["id"] for c in res["retrieved"]],
+            "evidence_retrieved": evidence_retrieved(q, res["retrieved"]), **sc,
         }
         if error:
             rec["error"] = error
             rec["correct_reason"] = rec["correct_reason"] or error
-        if baseline:
+        if baseline and system != "nodocs":
             try:
                 b = answer_without_documents(q["question"])
                 bsc = score_correct(b, q)
@@ -286,14 +328,20 @@ def run(questions_path: Path, limit: int | None = None, baseline: bool = True, o
         print(
             f"[{i}/{len(questions)}] {q['id']} {q['type']}/{q['difficulty']}: "
             f"{'PASS' if rec['passed'] else 'MISS'}"
-            + (f" (baseline {'ok' if rec['baseline_correct'] else 'wrong'})" if baseline else "")
+            + (f" (no documents: {'ok' if rec['baseline_correct'] else 'wrong'})" if "baseline_correct" in rec else "")
             + f" {time.time() - t0:.0f}s" + (f" ERROR {error}" if error else ""),
             flush=True,
         )
-    summary = summarise(records, baseline)
+    has_baseline = baseline and system != "nodocs"
+    summary = summarise(records, has_baseline)
+    here = Path(__file__).resolve().parent
     meta = {
-        "model": model, "provider": provider, "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "questions_file": str(questions_path.name), "baseline": baseline,
+        "system": system, "model": model, "provider": provider,
+        "model_ids_reported": llm.usage_snapshot()["models"],
+        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "questions_file": str(questions_path.name), "questions_sha256": sha256_file(questions_path),
+        "retrieve_py_sha256": sha256_file(here / "retrieve.py"),
+        "baseline": has_baseline, "llm_usage": llm.usage_snapshot(),
     }
     write_outputs(out_dir, meta, summary, records)
     return {**meta, "summary": summary}
@@ -302,21 +350,28 @@ def run(questions_path: Path, limit: int | None = None, baseline: bool = True, o
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description="Run the test questions and write the scorecard.")
     ap.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
+    ap.add_argument("--system", choices=SYSTEMS, default="tuned")
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--no-baseline", action="store_true")
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--no-baseline", action="store_true", help="skip the extra no-documents answer per question")
+    ap.add_argument("--out", type=Path, help="output folder (default results/runs/<question file>_<system>)")
+    ap.add_argument("--force", action="store_true", help="allow writing into a folder that already has a scorecard")
     a = ap.parse_args(argv)
-    result = run(a.questions, a.limit, not a.no_baseline, a.out)
+    out = a.out or DEFAULT_OUT / "runs" / f"{a.questions.stem}_{a.system}"
+    if (out / "scorecard.json").exists() and not a.force:
+        raise SystemExit(f"{out / 'scorecard.json'} already exists. Earlier runs are never overwritten: pick another --out.")
+    result = run(a.questions, a.limit, not a.no_baseline, out, a.system)
     s = result["summary"]
     print("\nSummary")
-    print(f"  model: {result['model']} ({result['provider']})")
+    print(f"  system: {result['system']}   model: {result['model']} ({result['provider']})")
     print(f"  passed: {s['passed']}/{s['questions']}")
     print(f"  answer correct: {s['answer_correct']}/{s['answerable_questions']}")
     print(f"  citation supported: {s['citation_supported']}/{s['answerable_questions']}")
     print(f"  correct refusals: {s['correct_refusals']}/{s['unanswerable_questions']}")
+    print(f"  evidence in retrieved passages: {s['evidence_retrieved']}/{s['answerable_questions']}")
     if "baseline_correct" in s:
         print(f"  without documents correct: {s['baseline_correct']}/{s['questions']}")
-    print(f"  written to: {a.out}")
+    print(f"  model cost this run (API list price): ${result['llm_usage']['cost_usd']}")
+    print(f"  written to: {out}")
 
 
 if __name__ == "__main__":

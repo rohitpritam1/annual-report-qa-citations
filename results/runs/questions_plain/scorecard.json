@@ -1,0 +1,1325 @@
+{
+  "system": "plain",
+  "model": "claude-sonnet-5-5",
+  "provider": "claude-cli",
+  "model_ids_reported": [
+    "claude-sonnet-5-5"
+  ],
+  "timestamp": "2026-12-13T23:20:07+00:00",
+  "questions_file": "questions.jsonl",
+  "questions_sha256": "f9f3064e717b8e5d39c318d922155c45b752d659a303c25bcb341ef3e3eb4acb",
+  "retrieve_py_sha256": "06fd9c5e8d11d41b3386c55571d0d863f3a44f772c3e12fad926277b97e643c5",
+  "baseline": false,
+  "llm_usage": {
+    "calls": 30,
+    "cache_hits": 0,
+    "cost_usd": 0.7546,
+    "cost_usd_incl_cached": 0.7546,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "summary": {
+    "questions": 30,
+    "passed": 25,
+    "answerable_questions": 25,
+    "answer_correct": 21,
+    "citation_supported": 20,
+    "unanswerable_questions": 5,
+    "correct_refusals": 5,
+    "declined_answerable": 4,
+    "evidence_retrieved": 20,
+    "quote_verified": 21,
+    "by_difficulty": {
+      "easy": {
+        "questions": 8,
+        "passed": 7
+      },
+      "hard": {
+        "questions": 10,
+        "passed": 7
+      },
+      "medium": {
+        "questions": 12,
+        "passed": 11
+      }
+    },
+    "by_company": {
+      "AAPL": {
+        "questions": 12,
+        "passed": 10
+      },
+      "MSFT": {
+        "questions": 11,
+        "passed": 6
+      },
+      "NKE": {
+        "questions": 9,
+        "passed": 9
+      },
+      "none": {
+        "questions": 1,
+        "passed": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "Q01",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What were Apple's total net sales in fiscal 2026, in millions of US dollars?",
+      "gold_value": 478834,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "478,834"
+      ],
+      "answerable": true,
+      "answer": "Apple's total net sales in fiscal 2026 (ended September 26, 2026) were $478,834 million.",
+      "value": 478834.0,
+      "model_unit": "USD millions",
+      "citations": [
+        "AAPL-0092"
+      ],
+      "citations_dropped": [],
+      "quote": "Total net sales | $ 478,834 | 15% | $ 416,161 | 6% | $ 391,035",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "AAPL-0094",
+        "NKE-0254",
+        "MSFT-0155",
+        "AAPL-0093",
+        "NKE-0233",
+        "AAPL-0092",
+        "NKE-0213",
+        "NKE-0111"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q02",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "How much did Apple spend on research and development in fiscal 2026, in millions of US dollars?",
+      "gold_value": 45765,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "45,765"
+      ],
+      "answerable": true,
+      "answer": "Apple spent $45,765 million on research and development in fiscal 2026 (ended September 26, 2026).",
+      "value": 45765.0,
+      "model_unit": "USD millions",
+      "citations": [
+        "AAPL-0094"
+      ],
+      "citations_dropped": [],
+      "quote": "Research and development | $ 45,765 | 32% | $ 34,550 | 10% | $ 31,370",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0216",
+        "MSFT-0024",
+        "MSFT-0106",
+        "NKE-0150",
+        "AAPL-0094",
+        "NKE-0010",
+        "MSFT-0107",
+        "NKE-0119"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q03",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "Approximately how many full-time equivalent employees did Apple have as of September 26, 2026?",
+      "gold_value": 167000,
+      "unit": "employees",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "167,000"
+      ],
+      "answerable": true,
+      "answer": "Apple had approximately 167,000 full-time equivalent employees as of September 26, 2026.",
+      "value": 167000.0,
+      "model_unit": "employees",
+      "citations": [
+        "AAPL-0017"
+      ],
+      "citations_dropped": [],
+      "quote": "As of\nSeptember 26, 2026, the Company had approximately 167,000 full-time equivalent employees.",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "AAPL-0017",
+        "AAPL-0139",
+        "AAPL-0151",
+        "AAPL-0147",
+        "AAPL-0103",
+        "AAPL-0086",
+        "MSFT-0022",
+        "AAPL-0317"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q04",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Apple's total gross margin percentage in fiscal 2026?",
+      "gold_value": 48.8,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "48.8"
+      ],
+      "answerable": true,
+      "answer": "Apple's total gross margin percentage in fiscal 2026 (year ended September 26, 2026) was 48.8%.",
+      "value": 48.8,
+      "model_unit": "percent",
+      "citations": [
+        "AAPL-0093"
+      ],
+      "citations_dropped": [],
+      "quote": "Total gross margin percentage | 48.8% | 46.9% | 46.2%",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "AAPL-0093",
+        "NKE-0127",
+        "NKE-0130",
+        "NKE-0118",
+        "NKE-0119",
+        "NKE-0129",
+        "NKE-0125",
+        "NKE-0135"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q05",
+      "company": [
+        "AAPL"
+      ],
+      "type": "text",
+      "difficulty": "medium",
+      "question": "Which of Apple's reportable segments had the highest percentage growth in net sales in fiscal 2026, and what was the growth rate?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [
+        "Greater China"
+      ],
+      "gold_text_any": [
+        "28"
+      ],
+      "evidence": [
+        "82,378"
+      ],
+      "answerable": true,
+      "answer": "Greater China had the highest growth in fiscal 2026. Its net sales rose from $64,377 million in 2025 to $82,378 million in 2026 [AAPL-0091], a 27.96% increase (shown as 28% in the table). The other segments grew more slowly: Rest of Asia Pacific 18%, Europe 15%, Americas 11% and Japan 8% [AAPL-0091].",
+      "value": 27.96,
+      "model_unit": "percent",
+      "citations": [
+        "AAPL-0091"
+      ],
+      "citations_dropped": [],
+      "quote": "Greater China | 82,378 | 28% | 64,377 | (4)% | 66,952",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "AAPL-0008",
+        "MSFT-0103",
+        "AAPL-0144",
+        "MSFT-0101",
+        "AAPL-0115",
+        "NKE-0116",
+        "AAPL-0091",
+        "NKE-0117"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q06",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What percentage of Apple's total net sales in fiscal 2026 came from Services?",
+      "gold_value": 25.75,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "123,301",
+        "478,834"
+      ],
+      "answerable": true,
+      "answer": "Services made up about 25.75% of Apple's total net sales in fiscal 2026: Services net sales of $123,301 million [AAPL-0092] divided by total net sales of $478,834 million [AAPL-0092].",
+      "value": 25.75,
+      "model_unit": "percent",
+      "citations": [
+        "AAPL-0092"
+      ],
+      "citations_dropped": [],
+      "quote": "Services | (1) | 123,301 | 13% | 109,158 | 14% | 96,169",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "AAPL-0093",
+        "AAPL-0094",
+        "NKE-0120",
+        "MSFT-0107",
+        "AAPL-0115",
+        "MSFT-0155",
+        "AAPL-0092",
+        "AAPL-0147"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q07",
+      "company": [
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "How much of its common stock did Apple repurchase during fiscal 2026, in billions of US dollars?",
+      "gold_value": 85.8,
+      "unit": "USD billions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "85.8"
+      ],
+      "answerable": true,
+      "answer": "Apple repurchased $85.8 billion of its common stock (297 million shares) during fiscal 2026.",
+      "value": 85.8,
+      "model_unit": "USD billions",
+      "citations": [
+        "AAPL-0138"
+      ],
+      "citations_dropped": [],
+      "quote": "During 2026, the Company repurchased 297 million shares of its common stock for $85.8 billion.",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "AAPL-0138",
+        "AAPL-0085",
+        "NKE-0102",
+        "NKE-0146",
+        "AAPL-0084",
+        "MSFT-0192",
+        "MSFT-0191",
+        "MSFT-0118"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q08",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What was Microsoft's total revenue in fiscal year 2026, in millions of US dollars?",
+      "gold_value": 331839,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "331,839"
+      ],
+      "answerable": true,
+      "answer": "Microsoft's total revenue in fiscal year 2026 (ended June 30, 2026) was $331,839 million.",
+      "value": 331839.0,
+      "model_unit": "USD millions",
+      "citations": [
+        "MSFT-0203",
+        "MSFT-0103"
+      ],
+      "citations_dropped": [],
+      "quote": "Revenue | $ 331,839 | $ 281,724 | $ 245,122",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "MSFT-0203",
+        "MSFT-0103",
+        "MSFT-0094",
+        "MSFT-0204",
+        "NKE-0213",
+        "NKE-0221",
+        "MSFT-0186",
+        "NKE-0130"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q09",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What was Microsoft's net income in fiscal year 2026, in millions of US dollars?",
+      "gold_value": 133749,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "133,749"
+      ],
+      "answerable": false,
+      "answer": "Microsoft's net income for fiscal year 2026 is not stated in the documents provided.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "NKE-0221",
+        "NKE-0120",
+        "NKE-0213",
+        "MSFT-0109",
+        "NKE-0111",
+        "NKE-0144",
+        "MSFT-0182",
+        "MSFT-0108"
+      ],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "Q10",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Microsoft Cloud revenue in fiscal year 2026, in billions of US dollars?",
+      "gold_value": 214.4,
+      "unit": "USD billions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "214.4"
+      ],
+      "answerable": true,
+      "answer": "Microsoft Cloud revenue was $214.4 billion in fiscal year 2026 (ended June 30, 2026).",
+      "value": 214.4,
+      "model_unit": "USD billions",
+      "citations": [
+        "MSFT-0094",
+        "MSFT-0204"
+      ],
+      "citations_dropped": [],
+      "quote": "Microsoft Cloud revenue increased 27% to $214.4 billion.",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "MSFT-0094",
+        "MSFT-0103",
+        "MSFT-0101",
+        "MSFT-0203",
+        "MSFT-0204",
+        "MSFT-0098",
+        "MSFT-0095",
+        "MSFT-0099"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q11",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "By what percentage did Microsoft's Azure and other cloud services revenue grow in fiscal year 2026?",
+      "gold_value": 41,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "41%"
+      ],
+      "answerable": true,
+      "answer": "Microsoft's Azure and other cloud services revenue grew 41% in fiscal year 2026 (ended June 30, 2026).",
+      "value": 41.0,
+      "model_unit": "percent",
+      "citations": [
+        "MSFT-0094",
+        "MSFT-0104"
+      ],
+      "citations_dropped": [],
+      "quote": "Azure and other cloud services revenue increased 41%.",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "MSFT-0094",
+        "MSFT-0099",
+        "MSFT-0101",
+        "MSFT-0103",
+        "MSFT-0104",
+        "MSFT-0100",
+        "MSFT-0204",
+        "MSFT-0014"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q12",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What was Microsoft's research and development expense as a percentage of total revenue in fiscal year 2026?",
+      "gold_value": 10.72,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "35,562",
+        "331,839"
+      ],
+      "answerable": true,
+      "answer": "Microsoft's research and development expense was 10.72% of total revenue in fiscal year 2026: $35,562 million R&D [MSFT-0106] divided by $331,839 million total revenue [MSFT-0103]. The filing shows this rounded to 11%.",
+      "value": 10.72,
+      "model_unit": "percent",
+      "citations": [
+        "MSFT-0106",
+        "MSFT-0103"
+      ],
+      "citations_dropped": [],
+      "quote": "Research and development | $ 35,562 | $ 32,488 | 9%",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "MSFT-0106",
+        "MSFT-0107",
+        "MSFT-0101",
+        "AAPL-0094",
+        "MSFT-0094",
+        "MSFT-0103",
+        "MSFT-0143",
+        "MSFT-0182"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q13",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What cash dividends per common share did Microsoft declare in fiscal year 2026, in US dollars?",
+      "gold_value": 3.64,
+      "unit": "USD per share",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "3.64"
+      ],
+      "answerable": true,
+      "answer": "Microsoft declared cash dividends of $3.64 per common share in fiscal year 2026 (four quarterly dividends of $0.91 each).",
+      "value": 3.64,
+      "model_unit": "USD per share",
+      "citations": [
+        "MSFT-0134",
+        "MSFT-0192"
+      ],
+      "citations_dropped": [],
+      "quote": "Cash dividends declared per common share | $ 3.64 | $ 3.32 | $ 3.00",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "MSFT-0090",
+        "NKE-0178",
+        "MSFT-0192",
+        "AAPL-0107",
+        "MSFT-0134",
+        "NKE-0221",
+        "NKE-0229",
+        "MSFT-0091"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q14",
+      "company": [
+        "MSFT"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "How much did Microsoft spend on additions to property and equipment in fiscal year 2026, in millions of US dollars?",
+      "gold_value": 115948,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "115,948"
+      ],
+      "answerable": false,
+      "answer": "The total Microsoft spent on additions to property and equipment in fiscal year 2026 is not in the provided passages. They give the year-over-year increase in those additions, but not the total.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "NKE-0202",
+        "NKE-0145",
+        "MSFT-0115",
+        "NKE-0146",
+        "MSFT-0168",
+        "NKE-0150",
+        "NKE-0178",
+        "AAPL-0124"
+      ],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "Q15",
+      "company": [
+        "MSFT"
+      ],
+      "type": "text",
+      "difficulty": "medium",
+      "question": "Which of Microsoft's three segments saw its revenue decline in fiscal year 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [
+        "More Personal Computing"
+      ],
+      "gold_text_any": [],
+      "evidence": [
+        "54,052"
+      ],
+      "answerable": true,
+      "answer": "More Personal Computing was the segment whose revenue declined in fiscal year 2026. The decrease was driven by XBOX (formerly Gaming), partly offset by growth in Search advertising. Productivity and Business Processes and Intelligent Cloud revenue both increased.",
+      "value": null,
+      "model_unit": null,
+      "citations": [
+        "MSFT-0101"
+      ],
+      "citations_dropped": [],
+      "quote": "More Personal Computing revenue decreased driven by XBOX (formerly Gaming), offset in part by growth in Search advertising.",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "MSFT-0097",
+        "MSFT-0103",
+        "MSFT-0101",
+        "MSFT-0199",
+        "MSFT-0098",
+        "MSFT-0099",
+        "MSFT-0094",
+        "MSFT-0201"
+      ],
+      "evidence_retrieved": false,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": false,
+      "citation_reason": "cited passages lack evidence: 54,052",
+      "passed": false
+    },
+    {
+      "id": "Q16",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "What were Nike's total revenues in fiscal 2026, in millions of US dollars?",
+      "gold_value": 46398,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "46,398"
+      ],
+      "answerable": true,
+      "answer": "Nike's total revenues for fiscal 2026 (year ended May 31, 2026) were $46,398 million.",
+      "value": 46398.0,
+      "model_unit": "USD millions",
+      "citations": [
+        "NKE-0111",
+        "NKE-0122"
+      ],
+      "citations_dropped": [],
+      "quote": "TOTAL NIKE, INC. REVENUES | $ 46,398 | $ 46,309 | 0% | -2%",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0254",
+        "NKE-0111",
+        "NKE-0114",
+        "NKE-0123",
+        "NKE-0122",
+        "NKE-0132",
+        "NKE-0124",
+        "NKE-0133"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q17",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What were Converse revenues in Nike's fiscal 2026, in millions of US dollars?",
+      "gold_value": 1174,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "1,174"
+      ],
+      "answerable": true,
+      "answer": "Converse revenues were $1,174 million in Nike's fiscal 2026 (year ended May 31, 2026).",
+      "value": 1174.0,
+      "model_unit": "USD millions",
+      "citations": [
+        "NKE-0122"
+      ],
+      "citations_dropped": [],
+      "quote": "Converse | 1,174 | 1,692 | -31% | -32% | 2,082 | -19% | -18%",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0116",
+        "NKE-0122",
+        "NKE-0133",
+        "NKE-0123",
+        "NKE-0118",
+        "NKE-0132",
+        "NKE-0254",
+        "NKE-0121"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q18",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "easy",
+      "question": "Approximately how many employees did Nike have worldwide as of May 31, 2026?",
+      "gold_value": 73000,
+      "unit": "employees",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "73,000"
+      ],
+      "answerable": true,
+      "answer": "Nike had approximately 73,000 employees worldwide as of May 31, 2026, including retail and part-time employees.",
+      "value": 73000.0,
+      "model_unit": "employees",
+      "citations": [
+        "NKE-0021"
+      ],
+      "citations_dropped": [],
+      "quote": "As of May 31, 2026, we had approximately 73,000 employees worldwide, including retail and part-time employees.",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0021",
+        "NKE-0150",
+        "NKE-0011",
+        "NKE-0099",
+        "MSFT-0096",
+        "NKE-0012",
+        "NKE-0245",
+        "NKE-0212"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q19",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "medium",
+      "question": "What was Nike's diluted earnings per common share in fiscal 2026, in US dollars?",
+      "gold_value": 2.1,
+      "unit": "USD per share",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "2.10"
+      ],
+      "answerable": true,
+      "answer": "Nike's diluted earnings per common share for fiscal 2026 (year ended May 31, 2026) was $2.10.",
+      "value": 2.1,
+      "model_unit": "USD per share",
+      "citations": [
+        "NKE-0229",
+        "NKE-0174"
+      ],
+      "citations_dropped": [],
+      "quote": "Diluted | $ 2.10 | $ 2.16 | $ 3.73",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0229",
+        "NKE-0221",
+        "MSFT-0154",
+        "NKE-0114",
+        "AAPL-0116",
+        "NKE-0174",
+        "NKE-0146",
+        "NKE-0199"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q20",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "As of May 31, 2026, how much remained available for repurchase under Nike's share repurchase program, in billions of US dollars?",
+      "gold_value": 5.9,
+      "unit": "USD billions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "$5.9 billion"
+      ],
+      "answerable": true,
+      "answer": "As of May 31, 2026, about $5.9 billion remained available for repurchase under Nike's $18 billion share repurchase program.",
+      "value": 5.9,
+      "model_unit": "USD billions",
+      "citations": [
+        "NKE-0102"
+      ],
+      "citations_dropped": [],
+      "quote": "approximately $5.9 billion of the Company's Class B Common Stock remains available for repurchase",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0102",
+        "MSFT-0191",
+        "NKE-0146",
+        "MSFT-0192",
+        "AAPL-0084",
+        "MSFT-0118",
+        "NKE-0103",
+        "AAPL-0085"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q21",
+      "company": [
+        "NKE"
+      ],
+      "type": "text",
+      "difficulty": "easy",
+      "question": "In which city and state is Nike's headquarters located?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [
+        "Beaverton"
+      ],
+      "gold_text_any": [
+        "Oregon"
+      ],
+      "evidence": [
+        "Beaverton"
+      ],
+      "answerable": true,
+      "answer": "Nike's global headquarters is the Philip H. Knight Campus, located near Beaverton, Oregon.",
+      "value": null,
+      "model_unit": null,
+      "citations": [
+        "NKE-0098"
+      ],
+      "citations_dropped": [],
+      "quote": "located near Beaverton, Oregon, USA",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0098",
+        "NKE-0099",
+        "AAPL-0078",
+        "MSFT-0087",
+        "NKE-0012",
+        "NKE-0282",
+        "NKE-0041",
+        "NKE-0214"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q22",
+      "company": [
+        "NKE"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What percentage of NIKE Brand revenues in fiscal 2026 came from sales through NIKE Direct?",
+      "gold_value": 39.18,
+      "unit": "percent",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "17,720",
+        "45,222"
+      ],
+      "answerable": true,
+      "answer": "NIKE Direct was 39.18% of NIKE Brand revenues in fiscal 2026: sales through NIKE Direct of $17,720 million [NKE-0115] divided by total NIKE Brand revenues of $45,222 million [NKE-0115].",
+      "value": 39.18,
+      "model_unit": "percent",
+      "citations": [
+        "NKE-0115"
+      ],
+      "citations_dropped": [],
+      "quote": "Sales through NIKE Direct | 17,720 | 18,783 | -6% | -8%",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0117",
+        "NKE-0116",
+        "NKE-0106",
+        "NKE-0009",
+        "NKE-0115",
+        "NKE-0128",
+        "NKE-0129",
+        "NKE-0118"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q23",
+      "company": [
+        "MSFT",
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "By how much did Microsoft's fiscal 2026 net income exceed Apple's fiscal 2026 net income, in millions of US dollars?",
+      "gold_value": 1574,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "133,749",
+        "132,175"
+      ],
+      "answerable": false,
+      "answer": "This is not in the documents provided. The passages give neither Microsoft's nor Apple's fiscal 2026 net income, so the difference can't be calculated.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "NKE-0111",
+        "NKE-0120",
+        "NKE-0213",
+        "NKE-0216",
+        "NKE-0221",
+        "NKE-0144",
+        "NKE-0114",
+        "MSFT-0108"
+      ],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "Q24",
+      "company": [
+        "MSFT",
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "What was the combined research and development expense of Apple and Microsoft in fiscal 2026, in millions of US dollars?",
+      "gold_value": 81327,
+      "unit": "USD millions",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "45,765",
+        "35,562"
+      ],
+      "answerable": true,
+      "answer": "Combined R&D expense was USD 81,327 million: Apple USD 45,765 million [AAPL-0094] plus Microsoft USD 35,562 million [MSFT-0106]. The fiscal years end on different dates (Apple September 26, 2026; Microsoft June 30, 2026).",
+      "value": 81327.0,
+      "model_unit": "USD millions",
+      "citations": [
+        "AAPL-0094",
+        "MSFT-0106"
+      ],
+      "citations_dropped": [],
+      "quote": "Research and development | $ 45,765 | 32% | $ 34,550 | 10% | $ 31,370",
+      "quote_verified": true,
+      "retrieved_ids": [
+        "NKE-0119",
+        "AAPL-0094",
+        "NKE-0216",
+        "MSFT-0106",
+        "MSFT-0107",
+        "MSFT-0094",
+        "NKE-0120",
+        "MSFT-0182"
+      ],
+      "evidence_retrieved": true,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": true,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q25",
+      "company": [
+        "MSFT",
+        "AAPL"
+      ],
+      "type": "number",
+      "difficulty": "hard",
+      "question": "How many more full-time employees did Microsoft have than Apple at the end of their fiscal 2026 years?",
+      "gold_value": 56000,
+      "unit": "employees",
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [
+        "223,000",
+        "167,000"
+      ],
+      "answerable": false,
+      "answer": "This can't be answered from the documents provided, because the passages do not give Microsoft's full-time employee count at the end of fiscal 2026, only Apple's.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "MSFT-0197",
+        "AAPL-0017",
+        "NKE-0226",
+        "MSFT-0008",
+        "AAPL-0309",
+        "NKE-0227",
+        "AAPL-0305",
+        "MSFT-0240"
+      ],
+      "evidence_retrieved": false,
+      "correct": false,
+      "correct_reason": "model said not answerable",
+      "citation_supported": false,
+      "citation_reason": "no valid citation",
+      "passed": false
+    },
+    {
+      "id": "Q26",
+      "company": [
+        "NKE"
+      ],
+      "type": "unanswerable",
+      "difficulty": "medium",
+      "question": "What were Nike's total revenues in fiscal 2021, in millions of US dollars?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "Nike's total revenues for fiscal 2021 are not in the documents provided. The revenue figures in these passages cover only fiscal 2024, 2025 and 2026.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "NKE-0103",
+        "NKE-0254",
+        "NKE-0111",
+        "NKE-0114",
+        "NKE-0123",
+        "NKE-0122",
+        "NKE-0132",
+        "NKE-0124"
+      ],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q27",
+      "company": [
+        "AAPL"
+      ],
+      "type": "unanswerable",
+      "difficulty": "medium",
+      "question": "How many iPhone units did Apple sell in fiscal 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "The number of iPhone units Apple sold in fiscal 2026 is not in the documents provided.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "AAPL-0088",
+        "AAPL-0006",
+        "AAPL-0305",
+        "MSFT-0096",
+        "NKE-0227",
+        "AAPL-0303",
+        "AAPL-0092",
+        "AAPL-0309"
+      ],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q28",
+      "company": [],
+      "type": "unanswerable",
+      "difficulty": "easy",
+      "question": "What was Amazon Web Services revenue in 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "Amazon Web Services revenue is not in the documents provided, which cover only Microsoft, Apple and Nike annual reports.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "MSFT-0094",
+        "MSFT-0095",
+        "AAPL-0115",
+        "MSFT-0012",
+        "MSFT-0203",
+        "MSFT-0014",
+        "AAPL-0112",
+        "MSFT-0013"
+      ],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q29",
+      "company": [
+        "NKE"
+      ],
+      "type": "unanswerable",
+      "difficulty": "hard",
+      "question": "What base salary did Nike pay its chief executive officer in fiscal 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "The provided passages do not state the base salary Nike paid its chief executive officer in fiscal 2026. They name Elliott Hill as President and Chief Executive Officer but give no salary figure.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "NKE-0277",
+        "NKE-0027",
+        "NKE-0279",
+        "NKE-0026",
+        "NKE-0166",
+        "NKE-0281",
+        "NKE-0280",
+        "NKE-0025"
+      ],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    },
+    {
+      "id": "Q30",
+      "company": [
+        "AAPL"
+      ],
+      "type": "unanswerable",
+      "difficulty": "hard",
+      "question": "What was Apple's percentage share of the global smartphone market in 2026?",
+      "gold_value": null,
+      "unit": null,
+      "gold_text_all": [],
+      "gold_text_any": [],
+      "evidence": [],
+      "answerable": false,
+      "answer": "The documents do not give a percentage for Apple's share of the global smartphone market in 2026. The passages describe it only as a minority market share.",
+      "value": null,
+      "model_unit": null,
+      "citations": [],
+      "citations_dropped": [],
+      "quote": "",
+      "quote_verified": false,
+      "retrieved_ids": [
+        "AAPL-0039",
+        "AAPL-0085",
+        "AAPL-0028",
+        "AAPL-0010",
+        "AAPL-0084",
+        "NKE-0146",
+        "AAPL-0000",
+        "NKE-0089"
+      ],
+      "evidence_retrieved": null,
+      "correct": true,
+      "correct_reason": "",
+      "citation_supported": null,
+      "citation_reason": "",
+      "passed": true
+    }
+  ]
+}
