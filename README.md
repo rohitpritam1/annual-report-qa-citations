@@ -1,23 +1,24 @@
 # Annual Report Q&A with Source Citations
 
-**On 29 held-out questions the tuned search passed 23, against 14 for plain keyword search with the same model and prompt. Every answer cites the passage it came from.**
+**On 29 held-out questions the tuned search passed 23, against 14 for plain keyword search with the same model and prompt (27 against 21 on a looser citation check). Every answer cites the passage it came from.**
 
 **Personal demonstration project.** It answers questions about three public annual reports (Form 10-K, fiscal 2026) from Microsoft, Apple and Nike. A scorecard checks the system against fixed question sets with plain code and no AI judge.
 
 ## The decision
 
-An analyst who needs a figure from a 10-K (a margin, a headcount, a cash balance) has two options today: search the document by hand, or ask a tool. A tool is only worth using if a wrong number is rare, every number can be checked against the page it came from, and the tool says "not in the documents" instead of guessing. This project measures those three things for one design (keyword search plus a language model) and compares it with the simplest search a team would try first.
+An analyst who needs a figure from a 10-K (a margin, a headcount, a cash balance) has two options today: search the document by hand, or ask a tool. A tool is only worth using if a wrong number is rare, every number can be checked against the page it came from, and the tool says "not in the documents" instead of guessing. This project measures those three things for one design (keyword search plus a language model) and compares it with plain keyword search, which has no company filter (see Honest limits).
 
 ## Recommendation
 
 - **Ship the tuned search for looking up figures in a fixed set of filings, with the cited passage shown next to every answer.** Do not use it unattended.
+- **Size of the gain:** the tuned search is ahead on both citation checks, but by how much depends on the check. Strict 23 vs 14, looser 27 vs 21. Part of the gap comes from the company filter that plain search lacks, and no test has split out the other search changes.
 - **Cost:** about $26 per 1,000 questions at API list price (held-out run, 29 questions cost $0.75). One model call per question, about 5 seconds each in the run logs.
 - **What a person still checks:** on the held-out set 2 of 24 answerable questions were wrongly declined (the figure was not retrieved), and 4 correct answers cited a passage that held the number but not in the table row the strict check wanted. No wrong number was returned.
 - **Revisit when:** a new filing year or a new document type is added. Re-run `python run.py compare` on fresh questions first. If the evidence is in the retrieved passages for fewer than the 19 of 24 measured here, change the search step (for example add embeddings) before shipping.
 
 ## Results
 
-Same model (`claude-sonnet-5-5`) and same prompt for every row. Only the eight passages shown to the model differ. Run through the Claude Code command line, which reports cost at API list price. One run per cell, no repeats.
+Same model (`claude-sonnet-5-5`) and same prompt for every row. Only the eight passages shown to the model differ. Run through the Claude Code command line, which reports cost at API list price (the tool may run on a subscription, so real spend can differ). One run per cell, no repeats.
 
 ### Held-out set: 29 questions written after the search code was frozen (24 answerable, 5 not in the reports)
 
@@ -30,7 +31,7 @@ Same model (`claude-sonnet-5-5`) and same prompt for every row. Only the eight p
 - "Passed" means correct and citation supported, or a correct refusal. For the no-documents row the figure counts correct answers and correct refusals, since there is no citation.
 - The tuned search passed 9 questions that plain search failed. Plain search passed none that the tuned search failed (`results/comparison.md`).
 - Plain search showed the right figure to the model for 10 of 24 questions and the model declined 8 of the 24. The tuned search showed it for 19 of 24 and the model declined 2.
-- A looser reading of the citation check is in `results/heldout_citation_audit.md`. All 4 correct tuned answers that failed the strict check cited a passage that holds the number (for example a sentence in the discussion section instead of the table row). The headline uses the strict check.
+- A looser reading of the citation check is in `results/heldout_citation_audit.md`. All 4 correct tuned answers that failed the strict check cited a passage that holds the number (for example a sentence in the discussion section instead of the table row), and so did all 7 for plain search. On that looser reading the passes are 27 (tuned) and 21 (plain). The two systems then differ on 8 questions, 7 for the tuned search and 1 for plain search (sign test p about 0.07). The headline uses the strict check, which suits the tuned search more because it alone prefers table passages and the strict evidence is mostly table rows.
 
 ### Dev set: the 30 questions the search was tuned on
 
@@ -59,7 +60,7 @@ The dev questions were written and frozen before any tuning. The system was then
 
 - **Between runs 1 and 2** the search step was changed: section titles became searchable, two-word phrases count, filler words in the question are dropped, and questions that ask for a figure lean towards table passages. Some of the dropped words ("came", "during", "end", "more", "most") also appear in dev questions, so these changes were not blind to the test. That is why the held-out set exists. Two general lines were also added to the answering instructions (do not round a calculated result, and use the period the question asks about).
 - **Between runs 2 and 3** only the model changed. The four questions the local model still missed in run 2 (Q12, Q16, Q22, Q25) all had their evidence strings inside the retrieved passages, so those misses were the model's own errors (checked from the run 2 file).
-- **The held-out and plain-search runs** use the search code exactly as it was at run 4. `eval/PROTOCOL.md` records the hashes of the frozen files, and each results file records the hashes it ran with.
+- **The held-out and plain-search runs** use the search code exactly as it was at run 4. `eval/PROTOCOL.md` records the hashes of the frozen files, and the held-out and plain-search results files record the hashes of the question file and search code they ran with. The dev tuned and no-documents rows come from a history file that does not.
 
 ## How it works
 
@@ -89,7 +90,8 @@ No AI judge is used. Plain code checks each answer against a frozen question set
 
 ## Honest limits
 
-- The held-out set has 29 questions written by the author of the system, not by a third party, over three reports. Gold answers were read off the report text by hand. With 24 answerable questions, one run per cell and no repeats, treat the numbers as a clear direction, not a precise accuracy. The only statistical check run is a sign test on the 9 questions where the two systems differ (all 9 favour the tuned search, p about 0.004).
+- The held-out set has 29 questions written by the author of the system, not by a third party, over three reports. Gold answers were read off the report text by hand. With 24 answerable questions, one run per cell and no repeats, treat the numbers as a clear direction, not a precise accuracy. The only statistical check run is a sign test on the questions where the two systems differ. On the strict check all 9 favour the tuned search (p about 0.004). On the looser citation check it is 7 to 1 (p about 0.07), so the direction is clear and the size of the gap is not.
+- The comparison search is plain BM25 with no company filter, although every passage carries its company. On 4 of the 9 questions only the tuned search passed (H01, H03, H04, H06), plain search showed at most 2 of the 8 passages from the named company. So part of the gap is "filter by company", not the ranking changes. The five search changes were not tested one at a time.
 - Most questions ask for a single figure. Questions that need judgement over long passages are not covered.
 - Scoring checks numbers and required phrases, not the wording of the answer.
 - The model was reached through two routes for the two dev rows (API for the tuned row, command line for the plain row), and recent Claude models do not accept an explicit temperature, so runs use the model default sampling. Replies are cached, so a re-run of the same prompts returns the same text.
